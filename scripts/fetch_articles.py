@@ -2,6 +2,7 @@
 """
 Автоматический сборщик футбольных статей, блогов, обзоров и новостей
 для PWA «Футбол Сегодня» (без РПЛ, с полными текстами и 14-дневным архивом).
+Использует Playwright (Chromium) для прохождения JS-проверок безопасности (soccer.ru, СЭ).
 """
 
 import json
@@ -15,6 +16,7 @@ from urllib.parse import urljoin, urlparse, parse_qs
 
 import requests
 from bs4 import BeautifulSoup
+from playwright.sync_api import sync_playwright
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 ARTICLES_PATH = os.path.join(DATA_DIR, "articles.json")
@@ -29,8 +31,6 @@ HEADERS = {
     ),
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7",
-    "Upgrade-Insecure-Requests": "1",
-    "Cache-Control": "no-cache",
 }
 
 RPL_EXCLUDE_RE = re.compile(
@@ -83,6 +83,21 @@ def fetch_text(url, timeout=18, referer=None):
     return None
 
 
+def fetch_browser_html(page, url, wait_sec=5):
+    """Загружает страницу через Chromium и ждёт прохождения JS-проверки безопасности."""
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=25000)
+        for _ in range(wait_sec * 2):
+            title = (page.title() or "").lower()
+            if "проверка" not in title and "security" not in title and "just a moment" not in title and len(page.content()) > 15000:
+                break
+            page.wait_for_timeout(500)
+        return page.content()
+    except Exception as e:
+        print(f"[WARN] Browser failed for {url}: {e}")
+        return None
+
+
 def has_cyrillic(text):
     return bool(re.search(r"[а-яА-ЯёЁ]", text or ""))
 
@@ -128,7 +143,6 @@ def parse_rss_date(date_str):
 
 
 def extract_title_from_anchor(a_tag):
-    """Извлекает заголовок из самой ссылки или из соседнего заголовка внутри карточки."""
     title = clean_ws(a_tag.get_text(" ", strip=True) or a_tag.get("title", ""))
     if len(title) >= 16 and has_cyrillic(title):
         return title
@@ -144,9 +158,8 @@ def extract_title_from_anchor(a_tag):
     return title
 
 
-def extract_full_article(url, referer=None):
-    """Скачивает страницу статьи и вытаскивает заголовок, обложку и чистые абзацы."""
-    html = fetch_text(url, timeout=16, referer=referer)
+def parse_article_html(html):
+    """Разбирает уже скачанный HTML статьи на заголовок, обложку и чистые блоки текста."""
     if not html:
         return "", "", []
 
@@ -198,7 +211,7 @@ def extract_full_article(url, referer=None):
     noise_re = re.compile(
         r"подписывайтесь|телеграм|telegram|реклама|cookie|использование материалов|"
         r"все права защищены|источник:|букмекер|фрибет|коэффициент|18\+|читайте также|"
-        r"комментари|войти|регистрация",
+        r"комментари|войти|регистрация|проверка безопасности",
         re.IGNORECASE,
     )
 
@@ -232,9 +245,9 @@ def extract_full_article(url, referer=None):
     return page_h1, cover, blocks[:90]
 
 
-# ================= 1. SOCCER.RU BLOGS & ARTICLES =================
-def scrape_soccer_blogs(existing_urls):
-    print("[INFO] Scraping soccer.ru blogs ...")
+# ================= 1. SOCCER.RU BLOGS & ARTICLES (VIA CHROMIUM) =================
+def scrape_soccer_blogs(existing_urls, page):
+    print("[INFO] Scraping soccer.ru blogs via Chromium ...")
     candidate_links = []
     seen_links = set()
 
@@ -242,9 +255,8 @@ def scrape_soccer_blogs(existing_urls):
         "https://www.soccer.ru/blogs/records",
         "https://www.soccer.ru/blogs",
         "https://www.soccer.ru/articles",
-        "https://www.soccer.ru/",
     ]:
-        html = fetch_text(page_url, referer="https://www.soccer.ru/")
+        html = fetch_browser_html(page, page_url, wait_sec=6)
         if not html:
             continue
         soup = BeautifulSoup(html, "lxml")
@@ -264,7 +276,7 @@ def scrape_soccer_blogs(existing_urls):
             seen_links.add(full_url)
             candidate_links.append((full_url, title))
 
-    # Резервный поиск свежих постов soccer.ru/blogs/record через Bing News RSS
+    # Резервный индекс ссылок, если на странице списка меньше 3 постов
     if len(candidate_links) < 3:
         rss_xml = fetch_text(
             "https://www.bing.com/news/search?q=site%3Asoccer.ru%2Fblogs%2Frecord&format=rss",
@@ -293,7 +305,8 @@ def scrape_soccer_blogs(existing_urls):
     for full_url, title in candidate_links:
         if full_url in existing_urls:
             continue
-        page_h1, cover, blocks = extract_full_article(full_url, referer="https://www.soccer.ru/blogs/records")
+        art_html = fetch_browser_html(page, full_url, wait_sec=4)
+        page_h1, cover, blocks = parse_article_html(art_html)
         final_title = page_h1 if len(page_h1) >= 16 and has_cyrillic(page_h1) else title
         if len(final_title) < 16 or not has_cyrillic(final_title):
             continue
@@ -321,7 +334,6 @@ def scrape_soccer_blogs(existing_urls):
         })
         if len(results) >= 12:
             break
-        time.sleep(0.5)
 
     print(f"[INFO] soccer.ru blogs collected: {len(results)}")
     return results
@@ -351,7 +363,8 @@ def scrape_championat_articles(existing_urls):
         enc = it.find("enclosure")
         rss_img = enc["url"] if enc and enc.get("url") else ""
 
-        _, cover, blocks = extract_full_article(link)
+        html = fetch_text(link, timeout=16)
+        _, cover, blocks = parse_article_html(html)
         if len(blocks) < 3:
             continue
         topic, topic_label = detect_topic(title, desc, "review")
@@ -404,7 +417,8 @@ def scrape_sports_blogs(existing_urls):
         if full_url in existing_urls:
             continue
 
-        _, cover, blocks = extract_full_article(full_url)
+        art_html = fetch_text(full_url, timeout=16)
+        _, cover, blocks = parse_article_html(art_html)
         if len(blocks) < 3:
             continue
         desc = next((b["v"] for b in blocks if b["t"] == "p"), "")[:240]
@@ -435,9 +449,9 @@ def scrape_sports_blogs(existing_urls):
     return results
 
 
-# ================= 4. SPORT-EXPRESS REVIEWS =================
-def scrape_se_articles(existing_urls):
-    print("[INFO] Scraping sport-express.ru reviews ...")
+# ================= 4. SPORT-EXPRESS REVIEWS (VIA CHROMIUM) =================
+def scrape_se_articles(existing_urls, page):
+    print("[INFO] Scraping sport-express.ru reviews via Chromium ...")
     seen_links = set()
     candidates = []
 
@@ -445,7 +459,7 @@ def scrape_se_articles(existing_urls):
         "https://www.sport-express.ru/football/reviews/",
         "https://www.sport-express.ru/football/champions-league/reviews/",
     ]:
-        html = fetch_text(page_url, referer="https://www.sport-express.ru/")
+        html = fetch_browser_html(page, page_url, wait_sec=4)
         if not html:
             continue
         soup = BeautifulSoup(html, "lxml")
@@ -468,7 +482,8 @@ def scrape_se_articles(existing_urls):
     for full_url, title in candidates:
         if full_url in existing_urls:
             continue
-        page_h1, cover, blocks = extract_full_article(full_url, referer="https://www.sport-express.ru/football/reviews/")
+        art_html = fetch_browser_html(page, full_url, wait_sec=3)
+        page_h1, cover, blocks = parse_article_html(art_html)
         final_title = page_h1 if len(page_h1) >= 18 and has_cyrillic(page_h1) else title
         if len(blocks) < 3 or RPL_EXCLUDE_RE.search(final_title):
             continue
@@ -494,7 +509,6 @@ def scrape_se_articles(existing_urls):
         })
         if len(results) >= 10:
             break
-        time.sleep(0.35)
 
     print(f"[INFO] sport-express.ru articles collected: {len(results)}")
     return results
@@ -540,7 +554,6 @@ def scrape_news():
                 "league": detect_league(title + " " + desc),
             })
 
-    # Новости футбола с Sports.ru напрямую со страницы /football/news/
     sports_html = fetch_text("https://www.sports.ru/football/news/", timeout=15)
     if sports_html:
         ssoup = BeautifulSoup(sports_html, "lxml")
@@ -594,12 +607,28 @@ def main():
             existing_articles = []
 
     existing_urls = {a.get("link") for a in existing_articles if a.get("link")}
-
     new_articles = []
-    new_articles.extend(scrape_soccer_blogs(existing_urls))
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            headless=True,
+            args=["--disable-blink-features=AutomationControlled", "--no-sandbox"],
+        )
+        context = browser.new_context(
+            user_agent=HEADERS["User-Agent"],
+            locale="ru-RU",
+            viewport={"width": 1366, "height": 768},
+        )
+        context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined})")
+        page = context.new_page()
+
+        new_articles.extend(scrape_soccer_blogs(existing_urls, page))
+        new_articles.extend(scrape_se_articles(existing_urls, page))
+
+        browser.close()
+
     new_articles.extend(scrape_championat_articles(existing_urls))
     new_articles.extend(scrape_sports_blogs(existing_urls))
-    new_articles.extend(scrape_se_articles(existing_urls))
 
     by_key = {}
     for a in new_articles + existing_articles:
