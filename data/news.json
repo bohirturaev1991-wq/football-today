@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07T11:30:37.102181+00:00",
-  "count": 90,
+  "updated_at": "2026-12-07T11:39:50.772510+00:00",
+  "count": 100,
   "items": [
     {
       "id": "sports-0bca049a7643",
@@ -9,8 +9,8 @@
       "title": "Ван Боммел об уходе Лукаку из сборной Бельгии: «Я рад, что это не эмоциональное, а обдуманное решение. Поговорю с ним позже, он мне не ответил»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460962-van-bommel-ob-uxode-lukaku-iz-sbornoj-belgii-ya-rad-chto-eto-ne-emoczi.html",
-      "pubDate": "2026-12-07T11:30:37.097561+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.769354+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -20,8 +20,19 @@
       "title": "Зиньковский о Карседо: «Он видел, что я не бросил весла – мы несколько раз общались, все было честно. Вопросы только к Кахигао»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460958-zinkovskij-o-karsedo-on-videl-chto-ya-ne-brosil-vesla-my-neskolko-raz-.html",
-      "pubDate": "2026-12-07T11:30:37.097671+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.769468+00:00",
+      "ts": 1796643590763,
+      "league": "Европа"
+    },
+    {
+      "id": "sports-272ec9d0d295",
+      "sourceId": "sports",
+      "source": "Sports.ru",
+      "title": "Морган о «Ман Сити»: «Кучка хнычущих лжецов и мошенников, опозоривших британский футбол. Предлагаю прекратить лгать, признать содеянное и понести наказание»",
+      "desc": "",
+      "link": "https://www.sports.ru/football/1117460965-morgan-o-man-siti-kuchka-xnychushhix-lzheczov-i-moshennikov-opozorivsh.html",
+      "pubDate": "2026-12-07T11:39:50.769527+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -31,8 +42,8 @@
       "title": "Селюк о том, что «Ман Сити» выплатил Туре 7,4 млн фунтов через его компанию: «Ерунда полная, не хочу комментировать. Идут разбирательства, нечего об этом говорить»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460955-selyuk-o-tom-chto-man-siti-vyplatil-ture-7-4-mln-cherez-ego-kompaniyu-.html",
-      "pubDate": "2026-12-07T11:30:37.097767+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.769591+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -42,8 +53,8 @@
       "title": "Данил Круговой: «Я не против Глушенкова в сборной и не говорил этого. Он просто должен выкладываться на сто процентов»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460951-danil-krugovoj-ya-ne-protiv-glushenkova-v-sbornoj-i-ne-govoril-etogo-o.html",
-      "pubDate": "2026-12-07T11:30:37.097840+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.769644+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -53,8 +64,8 @@
       "title": "Вальдано о жалобах Моуринью на судейство: «Это чрезмерно. Игроки воспринимают это как оправдание, что нехорошо для «Реала»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460952-valdano-o-zhalobax-mourinyu-na-sudejstvo-eto-chrezmerno-igroki-vosprin.html",
-      "pubDate": "2026-12-07T11:30:37.097907+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.769693+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -64,8 +75,8 @@
       "title": "Бердыев и Талалаев – основные претенденты на пост тренера «Локомотива». Отступные за тренера «Балтики» – 45 млн рублей (Иван Карпов)",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460946-berdyev-i-talalaev-osnovnye-pretendenty-na-post-trenera-lokomotiva-ots.html",
-      "pubDate": "2026-12-07T11:30:37.097983+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.769744+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -75,8 +86,8 @@
       "title": "Роджерс о собраниях «Челси» перед 3:0 с «Ливерпулем»: «Мы смотрели друг другу в глаза и называли вещи своими именами. Мы стали требовательнее друг к другу»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460943-rodzhers-o-sobraniyax-chelsi-pered-30-s-liverpulem-my-smotreli-drug-dr.html",
-      "pubDate": "2026-12-07T11:30:37.098068+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.769802+00:00",
+      "ts": 1796643590763,
       "league": "АПЛ"
     },
     {
@@ -86,8 +97,8 @@
       "title": "Гюлер, Диоманде, Кубарси, Карл, О’Райли – в шорт-листе премии лучшему молодому игроку года от Globe Soccer Awards",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460942-gyuler-diomande-kubarsi-karl-o-rajli-v-short-liste-premii-luchshemu-mo.html",
-      "pubDate": "2026-12-07T11:30:37.098145+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.769848+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -97,8 +108,8 @@
       "title": "«Болонья», «Фиорентина» и «Трабзонспор» интересуются Кисляком (Metaratings)",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460939-bolonya-fiorentina-i-trabzonspor-interesuyutsya-kislyakom.html",
-      "pubDate": "2026-12-07T11:30:37.098191+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.769883+00:00",
+      "ts": 1796643590763,
       "league": "Серия А"
     },
     {
@@ -108,8 +119,8 @@
       "title": "Чемпионат Саудовской Аравии. «Абха» примет «Аль-Холуд» в перенесенном матче",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460935-chempionat-saudovskoj-aravii-abxa-primet-al-xolud-v-perenesennom-match.html",
-      "pubDate": "2026-12-07T11:30:37.098238+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.769919+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -119,8 +130,8 @@
       "title": "Хакими отказал сборной Испании в детстве: «Были контакты, но мне всегда нравилось играть за Марокко. Это моя культура, я практикующий мусульманин»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460930-xakimi-otkazal-sbornoj-ispanii-v-detstve-byli-kontakty-no-mne-vsegda-n.html",
-      "pubDate": "2026-12-07T11:30:37.098310+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.769970+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -130,8 +141,8 @@
       "title": "«Динамо» ищет левого и правого защитников, а также центрального полузащитника. Приоритет отдается россиянам с учетом ужесточения лимита («СЭ»)",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460925-dinamo-ishhet-levogo-i-pravogo-zashhitnikov-a-takzhe-czentralnogo-polu.html",
-      "pubDate": "2026-12-07T11:30:37.098381+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770021+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -141,8 +152,8 @@
       "title": "Зиньковский заявил, что не играет в основе «Спартака» из-за Кахигао: «Меня все устраивает, но играть я не буду, как бы ни тренировался»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460928-zinkovskij-zayavil-chto-ne-igraet-za-spartak-po-resheniyu-kaxigao-kak-.html",
-      "pubDate": "2026-12-07T11:30:37.098461+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770075+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -152,8 +163,8 @@
       "title": "Габриэл – лучший игрок матча «Тоттенхэма» с «Арсеналом» с 8.1 по Индексу ГОЛа. У Хавертца 6.5, Робертсон – лучший у «шпор» с 7.4",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460906-gabriel-luchshij-igrok-matcha-tottenxema-s-arsenalom-s-8-1-po-indeksu-.html",
-      "pubDate": "2026-12-07T11:30:37.098542+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770131+00:00",
+      "ts": 1796643590763,
       "league": "АПЛ"
     },
     {
@@ -163,8 +174,8 @@
       "title": "Смородская о красной Глушенкова: «Он сильно зазвездился или какой-то неуравновешенный. Ногой в живот нельзя играть, мне не нравится его поведение»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460916-smorodskaya-o-krasnoj-glushenkova-on-silno-zazvezdilsya-ili-kakoj-to-n.html",
-      "pubDate": "2026-12-07T11:30:37.098645+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770197+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -174,8 +185,8 @@
       "title": "Зидан считает, что в руководстве ФИФА нужны перемены: «Несправедливость – это всегда неприятно. Желаю удачи Диалло»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460899-zidan-schitaet-chto-v-rukovodstve-fifa-nuzhny-peremeny-nespravedlivost.html",
-      "pubDate": "2026-12-07T11:30:37.098708+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770241+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -185,8 +196,8 @@
       "title": "Шесть человек в возрасте от 15 до 18 лет задержаны во Франции по делу о подготовке похищения Мбаппе (Le Parisien)",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460883-shest-chelovek-v-vozraste-ot-15-do-18-let-zaderzhany-vo-franczii-po-de.html",
-      "pubDate": "2026-12-07T11:30:37.098811+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770308+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -196,8 +207,8 @@
       "title": "Энрике, Флик, Артета, де ла Фуэнте и Фабрегас – в шорт-листе премии лучшему тренеру года от Globe Soccer Awards",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460882-enrike-flik-arteta-de-la-fuente-i-fabregas-v-short-liste-premii-luchsh.html",
-      "pubDate": "2026-12-07T11:30:37.098894+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770368+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -207,8 +218,8 @@
       "title": "Невилл о протесте фанатов «МЮ»: «Эти события будут помнить и через 50, и через 100 лет. Это станет частью фольклора и легенд. Болельщики больше не ощущают причастности к клубу»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460868-nevill-o-proteste-fanatov-myu-eti-sobytiya-budut-pomnit-i-cherez-50-i-.html",
-      "pubDate": "2026-12-07T11:30:37.099026+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770474+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -218,8 +229,8 @@
       "title": "Месси, Кейн, Ямаль, Мбаппе, Хвича, Холанд, Беллингем, Олисе – в шорт-листе премии лучшему игроку года от Globe Soccer Awards",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460864-messi-kejn-yamal-mbappe-xvicha-xolandbellingem-olise-v-short-liste-pre.html",
-      "pubDate": "2026-12-07T11:30:37.099109+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770527+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -229,8 +240,8 @@
       "title": "Ван Боммел о де Брюйне и ПСВ: «Кевин живет недалеко от Эйндховена, и его карьера подходит к концу. Весьма вероятно, что он уйдет из «Наполи» в январе»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460858-van-bommel-o-de-bryujne-i-psv-kevin-zhivet-nedaleko-ot-ejndxovena-i-eg.html",
-      "pubDate": "2026-12-07T11:30:37.099192+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770584+00:00",
+      "ts": 1796643590763,
       "league": "Серия А"
     },
     {
@@ -240,8 +251,8 @@
       "title": "Вингер «Лейпцига» Нуса: «МЮ» остается «МЮ» – это один из крупнейших клубов. Готовлюсь к тому, что они будут на пике уверенности. Матч ЛЧ на «Олд Траффорд» – это мечта»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460850-vinger-lejpcziga-nusa-myu-ostaetsya-myu-eto-odin-iz-krupnejshix-klubov.html",
-      "pubDate": "2026-12-07T11:30:37.099274+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770646+00:00",
+      "ts": 1796643590763,
       "league": "ЛЧ"
     },
     {
@@ -251,8 +262,8 @@
       "title": "Защитник «Зенита» Вега про 1:1: «Игроки «Балтики» выглядели такими счастливыми, словно приехали именно за ничьей. Очень обидно»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460847-zashhitnik-zenita-vega-pro-11-igroki-baltiki-vyglyadeli-takimi-schastl.html",
-      "pubDate": "2026-12-07T11:30:37.099333+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770690+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -262,8 +273,8 @@
       "title": "Лапорт с голом – лучший игрок матча «Реала» с «Атлетиком» с 8.4 по Индексу ГОЛа. У Хейсена тоже гол и 8.4, худший – Тчуамени с красной и 5.6",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460833-laport-s-golom-luchshij-igrok-matcha-reala-s-atletikom-s-8-4-po-indeks.html",
-      "pubDate": "2026-12-07T11:30:37.099418+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770750+00:00",
+      "ts": 1796643590763,
       "league": "Ла Лига"
     },
     {
@@ -273,8 +284,8 @@
       "title": "«Нижний Новгород» на 3 года продлил контракт с лучшим бомбардиром Лиги PARI Грулевым",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460827-nizhnij-novgorod-prodlil-kontrakt-s-luchshim-bombardirom-ligi-pari-gru.html",
-      "pubDate": "2026-12-07T11:30:37.099467+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770787+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -284,8 +295,8 @@
       "title": "Морган о тексте решения по делу «Ман Сити»: «Что скажешь теперь, Пеп? Пришло время осудить лжецов и мошенников, на которых ты работал, – иначе навсегда запятнаешь себя»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460817-morgan-o-tekste-resheniya-po-delu-man-siti-chto-skazhesh-teper-pep-pri.html",
-      "pubDate": "2026-12-07T11:30:37.099582+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770870+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -295,8 +306,8 @@
       "title": "Коке про 5:6 с «Бетисом»: «Вести 2:0, пропустить четыре гола, отыграться – и все равно проиграть. Такого с «Атлетико» происходить не должно. Мы сосредоточены на ЛЧ, а затем – на Ла Лиге",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460807-koke-pro-56-s-betisom-vesti-20-propustit-chetyre-gola-otygratsya-i-vse.html",
-      "pubDate": "2026-12-07T11:30:37.099691+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.770947+00:00",
+      "ts": 1796643590763,
       "league": "ЛЧ"
     },
     {
@@ -306,8 +317,8 @@
       "title": "Швеция не будет играть с Беларусью на своей территории в отборе на Евро-2028: «Есть решение властей от 2023 года, и оно еще в силе. О бойкоте не может быть и речи»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460802-shvecziya-ne-budet-igrat-s-belarusyu-na-svoej-territorii-v-otbore-na-e.html",
-      "pubDate": "2026-12-07T11:30:37.099775+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771006+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -317,8 +328,8 @@
       "title": "Пеллегрини о 6:5 с «Атлетико»: «Давно не видел игры такого уровня, ни одна команда не заслуживала поражения, возможно. Я рад за болельщиков, футбол – это зрелище»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460799-pellegrini-o-65-s-atletiko-davno-ne-videl-igry-takogo-urovnya-ni-odna-.html",
-      "pubDate": "2026-12-07T11:30:37.099857+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771062+00:00",
+      "ts": 1796643590763,
       "league": "Ла Лига"
     },
     {
@@ -328,8 +339,8 @@
       "title": "Лига чемпионов Азии. «Пахтакор» против «Трактор Сази», «Аль-Хилаль» примет «Аль-Айн», «Аль-Наср» Роналду сыграет с «Аль-Гарафой» во вторник",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460780-liga-chempionov-azii-paxtakor-protiv-traktor-sazi-al-xilal-primet-al-a.html",
-      "pubDate": "2026-12-07T11:30:37.099942+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771124+00:00",
+      "ts": 1796643590763,
       "league": "ЛЧ"
     },
     {
@@ -339,8 +350,8 @@
       "title": "Клопп о здоровье Мусиалы: «Мы стараемся его поддержать, никакого давления со стороны сборной. Это непростое испытание – ждем, когда он снова сможет играть»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460781-klopp-o-zdorove-musialy-my-staraemsya-ego-podderzhat-nikakogo-davleniy.html",
-      "pubDate": "2026-12-07T11:30:37.100009+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771172+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -350,8 +361,8 @@
       "title": "Бителло с голом – лучший игрок матча «Спартака» и «Динамо» с 8.5 по Индексу ГОЛа. У Тюкавина 8.3, худшие – Помазун, Бабич и Маркиньос с 6.0",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460775-bitello-s-golom-luchshij-igrok-matcha-spartaka-i-dinamo-s-8-5-po-indek.html",
-      "pubDate": "2026-12-07T11:30:37.100091+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771229+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -361,8 +372,8 @@
       "title": "Семин о лидерстве «Динамо»: «Видно, что к чемпионству стремятся не только игроки, но и руководство с болельщиками — есть единый кулак, дисциплинирующий команду»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460752-semin-o-liderstve-dinamo-vidno-chto-k-chempionstvu-stremyatsya-ne-tolk.html",
-      "pubDate": "2026-12-07T11:30:37.100233+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771322+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -372,8 +383,8 @@
       "title": "Иньеста не согласен, что Педри и Родри несовместимы на поле: «Они разные, но могут идеально дополнять друг друга»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460729-inesta-ne-soglasen-chto-pedri-i-rodri-nesovmestimy-na-pole-oni-raznye-.html",
-      "pubDate": "2026-12-07T11:30:37.100313+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771375+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -383,8 +394,8 @@
       "title": "Данил Глебов: «Динамо» нужно поменьше удаляться, не терять очки с середняками и аутсайдерами»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460718-danil-glebov-dinamo-nuzhno-pomenshe-udalyatsya-ne-teryat-ochki-s-sered.html",
-      "pubDate": "2026-12-07T11:30:37.100366+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771414+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -394,8 +405,8 @@
       "title": "Итурральде о неназначенном пенальти после того, как Винисиуса задел Симон: «Это борьба за мяч, толчка нет – просто врезались друг в друга»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460691-iturralde-o-nenaznachennom-penalti-posle-togo-kak-vinisiusa-zadel-simo.html",
-      "pubDate": "2026-12-07T11:30:37.100489+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771515+00:00",
+      "ts": 1796643590763,
       "league": "ЛЧ"
     },
     {
@@ -405,8 +416,8 @@
       "title": "Чемпионат Италии. «Венеция» сыграет с «Сассуоло», «Фиорентина» против «Кальяри»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117457296-chempionat-italii-roma-v-gostyax-u-boloni-inter-sygraet-s-frozinone-v-.html",
-      "pubDate": "2026-12-07T11:30:37.100555+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771575+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -416,8 +427,8 @@
       "title": "Рашид Рахимов: «Динамо» показывало наиболее стабильный футбол и заслуженно лидируют в турнирной таблице»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460678-rashid-raximov-dinamo-pokazyvalo-naibolee-stabilnyj-futbol-i-zasluzhen.html",
-      "pubDate": "2026-12-07T11:30:37.100610+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771615+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -427,8 +438,8 @@
       "title": "Игорь Корнеев: «Если Даку будет понимать, что на него не рассчитывают в «Спартаке», это сразу минус игрок»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460654-igor-korneev-esli-daku-budet-ponimat-chto-na-nego-ne-rasschityvayut-v-.html",
-      "pubDate": "2026-12-07T11:30:37.100683+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771669+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -438,8 +449,8 @@
       "title": "Чемпионат Испании. «Севилья» примет «Малагу»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117457495-chempionat-ispanii-alaves-sygraet-s-espanolom-barselona-primet-seltu-v.html",
-      "pubDate": "2026-12-07T11:30:37.100720+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771699+00:00",
+      "ts": 1796643590763,
       "league": "Ла Лига"
     },
     {
@@ -449,8 +460,8 @@
       "title": "Гладышев о голе «Спартаку»: «Если на тренировке такой удар будет, я 9 из 10 не забью»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460644-gladyshev-o-gole-spartaku-esli-na-trenirovke-takoj-udar-budet-ya-9-iz-.html",
-      "pubDate": "2026-12-07T11:30:37.100773+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771737+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -460,8 +471,8 @@
       "title": "Защитник «Ньюкасла» Дедич первым в истории АПЛ получил красную карточку в 1-м тайме после выхода на замену",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460632-zashhitnik-nyukasla-dedich-pervym-v-istorii-apl-poluchil-krasnuyu-kart.html",
-      "pubDate": "2026-12-07T11:30:37.100855+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771794+00:00",
+      "ts": 1796643590763,
       "league": "АПЛ"
     },
     {
@@ -471,8 +482,8 @@
       "title": "Оздоев о «Краснодаре»: «Мы в гонке. Нужно сделать все возможное, чтобы догнать соперников и выйти на первое место»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460628-ozdoev-o-krasnodare-my-v-gonke-nuzhno-sdelat-vse-vozmozhnoe-chtoby-dog.html",
-      "pubDate": "2026-12-07T11:30:37.100913+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771833+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -482,8 +493,8 @@
       "title": "Дубль Мюллера помог «Ванкуверу» обыграть «Сан-Хосе» и выйти в 1/2 финала Кубка МЛС",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460620-dubl-myullera-pomog-vankuveru-obygrat-san-xose-i-vyjti-v-1-2-finala-ku.html",
-      "pubDate": "2026-12-07T11:30:37.100988+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771886+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
@@ -493,8 +504,8 @@
       "title": "Артета после 5 ничьих подряд: «Арсенал» ждет матч против «Реала». Разве не идеальный момент, чтобы прервать эту серию?»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460618-arteta-posle-6-nichix-podryad-arsenal-zhdet-match-protiv-reala-razve-n.html",
-      "pubDate": "2026-12-07T11:30:37.101052+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771932+00:00",
+      "ts": 1796643590763,
       "league": "АПЛ"
     },
     {
@@ -504,8 +515,8 @@
       "title": "Симеоне о 5:6 с «Бетисом»: «Атлетико» катастрофически не хватало порядка, поэтому соперник был эффективен. Но команда ни на секунду не опустила руки»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460589-simeone-o-56-s-betisom-atletiko-katastroficheski-ne-xvatalo-poryadka-p.html",
-      "pubDate": "2026-12-07T11:30:37.101131+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.771979+00:00",
+      "ts": 1796643590763,
       "league": "Ла Лига"
     },
     {
@@ -515,8 +526,8 @@
       "title": "Аморим про 1:0 с «Пармой»: «Милан» придерживался своего стиля. У нас есть план, менять его – значит поддаться панике. Нам надо улучшить игру против низкого блока»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460584-amorim-pro-10-s-parmoj-milan-priderzhivalsya-svoego-stilya-u-nas-est-p.html",
-      "pubDate": "2026-12-07T11:30:37.101208+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.772031+00:00",
+      "ts": 1796643590763,
       "league": "Серия А"
     },
     {
@@ -526,8 +537,8 @@
       "title": "6:5 в матче «Бетиса» с «Атлетико» – второй случай в истории Ла Лиги. Такого счета не было с 1951-го",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460580-vpervye-za-75-let-match-la-ligi-zavershilsya-65.html",
-      "pubDate": "2026-12-07T11:30:37.101273+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.772075+00:00",
+      "ts": 1796643590763,
       "league": "Ла Лига"
     },
     {
@@ -537,8 +548,8 @@
       "title": "«Атлетико» пропустил 6 голов впервые за 821 игру при Симеоне",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460576-atletiko-propustil-6-golov-vpervye-za-821-igry-pri-simeone.html",
-      "pubDate": "2026-12-07T11:30:37.101316+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.772106+00:00",
+      "ts": 1796643590763,
       "league": "Ла Лига"
     },
     {
@@ -548,8 +559,8 @@
       "title": "«Атлетико» отстал от «Барселоны» на 11 очков после 16 игр, «Реал» – на 8",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460569-atletiko-otstal-ot-barselony-na-11-ochkov-posle-16-igr-real-na-8.html",
-      "pubDate": "2026-12-07T11:30:37.101364+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.772141+00:00",
+      "ts": 1796643590763,
       "league": "Ла Лига"
     },
     {
@@ -559,8 +570,8 @@
       "title": "🔥 «Атлетико» и «Бетис» забили 11 голов на двоих – 5:6! Мадридцы вели 2:0, отыгрались с 2:4 и упустили победу с 5:4",
       "desc": "",
       "link": "https://www.sports.ru/football/1117459634-atletiko-primet-betis-v-15-m-ture-la-ligi-nachalo-matcha-v-2300.html",
-      "pubDate": "2026-12-07T11:30:37.101445+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.772198+00:00",
+      "ts": 1796643590763,
       "league": "Ла Лига"
     },
     {
@@ -570,8 +581,8 @@
       "title": "«Лацио» лидирует в Серии А после 14-го тура, ни разу не проиграв. «Рома», «Интер» и «Милан» отстают на 3 очка, «Ювентус» – на 12, «Наполи» – на 17",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460553-laczio-lidiruet-v-serii-a-posle-14-go-tura-roma-inter-i-milan-otstayut.html",
-      "pubDate": "2026-12-07T11:30:37.101541+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.772266+00:00",
+      "ts": 1796643590763,
       "league": "Серия А"
     },
     {
@@ -581,20 +592,20 @@
       "title": "Тренер «Барнета» из 4-й лиги Англии: «Были бы рады сыграть с «МЮ» в Кубке. Сейчас все были бы рады – посмотрите на их форму»",
       "desc": "",
       "link": "https://www.sports.ru/football/1117460564-trener-barneta-iz-4-j-ligi-anglii-byli-by-rady-sygrat-s-myu-v-kubke-se.html",
-      "pubDate": "2026-12-07T11:30:37.101617+00:00",
-      "ts": 1796643037090,
+      "pubDate": "2026-12-07T11:39:50.772317+00:00",
+      "ts": 1796643590763,
       "league": "Европа"
     },
     {
-      "id": "sports-c8dbf363f80a",
-      "sourceId": "sports",
-      "source": "Sports.ru",
-      "title": "Чемпионат Франции. «Лион» обыграл «Труа», «Марсель» победил «Ниццу»",
-      "desc": "",
-      "link": "https://www.sports.ru/football/1117457569-chempionat-franczii-pszh-safonova-v-gostyax-u-tuluzy-monako-golovina-p.html",
-      "pubDate": "2026-12-07T11:30:37.101664+00:00",
-      "ts": 1796643037090,
-      "league": "Лига 1"
+      "id": "champ-f0f4ccdb31f5",
+      "sourceId": "champ",
+      "source": "Чемпионат",
+      "title": "Объявлены финалисты на звание лучшего футболиста 2026 года по версии Globe Soccer Awards",
+      "desc": "Организаторы премии Globe Soccer Awards обнародовали список финалистов на награду «Лучший футболист года — 2026».",
+      "link": "https://www.championat.com/football/news-6730118-obyavleny-finalisty-na-zvanie-luchshego-futbolista-2026-goda-po-versii-globe-soccer-awards.html",
+      "pubDate": "2026-12-07T14:37:47+03:00",
+      "ts": 1796643467000,
+      "league": "Европа"
     },
     {
       "id": "champ-e6851f2bddc6",
@@ -991,6 +1002,105 @@
       "pubDate": "2026-12-07T03:53:00+03:00",
       "ts": 1796604780000,
       "league": "Серия А"
+    },
+    {
+      "id": "se-75fa1fe7bb78",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "Эззалзули: «Победить на поле «Атлетико» и так уже очень сложно, а забить шесть голов — представляете?»",
+      "desc": "Нападающий «Бетиса» Абде Эззалзули поделился эмоциями после победы над «Атлетико» (6:5) в гостевом матче 15-го тура чемпионата Испании.",
+      "link": "https://www.sport-express.ru/football/spain/news/ezzalzuli-pobedit-na-pole-atletiko-i-tak-uzhe-ochen-slozhno-a-zabit-shest-golov-predstavlyaete-2483353/",
+      "pubDate": "2026-12-07T03:13:00+03:00",
+      "ts": 1796602380000,
+      "league": "Ла Лига"
+    },
+    {
+      "id": "se-c0752b9361a5",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "«Ривер Плейт» разгромил «Индепендьенте» и вышел в финал Клаусуры, Дриусси забил гол",
+      "desc": "«Ривер Плейт» победил «Индепендьенте» в домашнем полуфинальном матче чемпионата Аргентины (Клаусура) — 6:1.",
+      "link": "https://www.sport-express.ru/football/foreign/news/river-pleyt-independente-schet-6-1-rezultat-matcha-chempionata-argentiny-7-dekabrya-2026-2483351/",
+      "pubDate": "2026-12-07T03:00:00+03:00",
+      "ts": 1796601600000,
+      "league": "Европа"
+    },
+    {
+      "id": "se-7887e73d3076",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "Матч с «Бетисом» стал самым результативным для «Атлетико» в чемпионате Испании с 1950 года",
+      "desc": "«Атлетико» проиграл «Бетису» (5:6) в домашнем матче 15-го тура чемпионата Испании.",
+      "link": "https://www.sport-express.ru/football/spain/news/match-s-betisom-stal-samym-rezultativnym-dlya-atletiko-v-chempionate-ispanii-s-1950-goda-2483350/",
+      "pubDate": "2026-12-07T02:53:00+03:00",
+      "ts": 1796601180000,
+      "league": "Ла Лига"
+    },
+    {
+      "id": "se-8d3db575b346",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "«Бетис» на 90+9-й минуте вырвал победу над «Атлетико» в матче с одиннадцатью голами",
+      "desc": "«Атлетико» уступил «Бетису» в домашнем матче 15-го тура чемпионата Испании — 5:6.",
+      "link": "https://www.sport-express.ru/football/spain/news/atletiko-betis-schet-i-rezultat-matcha-15-tura-la-ligi-6-dekabrya-2026-2483334/",
+      "pubDate": "2026-12-07T01:03:01+03:00",
+      "ts": 1796594581000,
+      "league": "Ла Лига"
+    },
+    {
+      "id": "se-c1193c1e253d",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "«Палмейрас» победил «Гремио» и завоевал Кубок Бразилии",
+      "desc": "«Палмейрас» победил «Гремио» в финальном матче Кубка Бразилии — 2:1. Игра состоялась в Бразилиа на Национальном стадионе имени Мане Гарринчи.",
+      "link": "https://www.sport-express.ru/football/braziliya/news/gremio-palmeyras-schet-1-2-rezultat-finala-kubka-brazilii-6-dekabrya-2026-2483335/",
+      "pubDate": "2026-12-07T01:03:00+03:00",
+      "ts": 1796594580000,
+      "league": "Европа"
+    },
+    {
+      "id": "se-023c57c4078b",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "«Марсель» на 90+4-й минуте вырвал победу над «Ниццей»",
+      "desc": "«Марсель» на своем поле одержал победу над «Ниццей» в матче 13-го тура чемпионата Франции — 1:0.",
+      "link": "https://www.sport-express.ru/football/france/news/marsel-nicca-schet-i-rezultat-matcha-13-tura-ligi-1-6-dekabrya-2026-2483332/",
+      "pubDate": "2026-12-07T00:42:00+03:00",
+      "ts": 1796593320000,
+      "league": "Лига 1"
+    },
+    {
+      "id": "se-853bf6ca92e0",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "«Милан» обыграл «Парму» и одержал пятую победу подряд",
+      "desc": "«Милан» обыграл «Парму» в домашнем матче 14-го тура чемпионата Италии — 1:0.",
+      "link": "https://www.sport-express.ru/football/italy/news/milan-parma-schet-i-rezultat-matcha-14-tura-serii-a-6-dekabrya-2026-2483330/",
+      "pubDate": "2026-12-07T00:39:00+03:00",
+      "ts": 1796593140000,
+      "league": "Серия А"
+    },
+    {
+      "id": "se-3423c324d7c6",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "«Шальке» установил антирекорд Бундеслиги, не забив в шести домашних матчах со старта сезона",
+      "desc": "«Шальке» проиграл дортмундской «Боруссии» (0:1) в домашнем матче 12-го тура чемпионата Германии 6 декабря.",
+      "link": "https://www.sport-express.ru/football/germany/news/shalke-ustanovil-antirekord-bundesligi-komanda-ne-zabila-v-shesti-domashnih-matchah-so-starta-sezona-2026-27-2483471/",
+      "pubDate": "2026-12-07T00:26:00+03:00",
+      "ts": 1796592360000,
+      "league": "Бундеслига"
+    },
+    {
+      "id": "se-04c18b735b08",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "Артета — о ничьей «Арсенала» с «Тоттенхэмом»: «В первом тайме нам не хватало остроты»",
+      "desc": "Главный тренер «Арсенала» Микель Артета прокомментировал ничью с «Тоттенхэмом» в 14-м туре чемпионата Англии.",
+      "link": "https://www.sport-express.ru/football/england/news/arteta-o-nichey-arsenala-s-tottenhemom-v-pervom-tayme-nam-ne-hvatalo-ostroty-2483329/",
+      "pubDate": "2026-12-07T00:20:00+03:00",
+      "ts": 1796592000000,
+      "league": "АПЛ"
     }
   ]
 }
