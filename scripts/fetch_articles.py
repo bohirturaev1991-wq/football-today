@@ -182,7 +182,7 @@ def parse_article_html(html):
         "article",
     ]:
         found = soup.select_one(sel)
-        if found and len(clean_ws(found.get_text(" ", strip=True))) > 220:
+        if found and len(clean_ws(found.get_text(" ", strip=True))) > 200:
             root = found
             break
     if root is None:
@@ -199,7 +199,7 @@ def parse_article_html(html):
 
     for node in root.find_all(["p", "h2", "h3", "blockquote"]):
         txt = clean_ws(node.get_text(" ", strip=True))
-        if len(txt) < 28 or not has_cyrillic(txt):
+        if len(txt) < 25 or not has_cyrillic(txt):
             continue
         if noise_re.search(txt):
             continue
@@ -217,79 +217,121 @@ def parse_article_html(html):
     return page_h1, cover, blocks[:90]
 
 
-# ================= 1. SOCCER.RU BLOGS & ARTICLES (ЧЕРЕЗ ИНДЕКС БЕЗ ПОТЕРИ КАРТОЧЕК) =================
-def scrape_soccer_blogs(existing_urls):
-    print("[INFO] Scraping soccer.ru blogs & articles via index ...")
+def fetch_bing_index_items(query, url_regex, prefix, source_id, source_name, default_kind, existing_urls, limit=20):
+    """Универсальный сборщик карточек через поисковый RSS-индекс для сайтов с WAF-блокировкой."""
     seen_links = set()
     results = []
+    rss_xml = fetch_text(
+        f"https://www.bing.com/news/search?q={requests.utils.quote(query)}&format=rss",
+        timeout=15,
+    )
+    if not rss_xml:
+        return results
 
-    queries = [
-        "site:soccer.ru/blogs/record",
-        "site:soccer.ru/articles",
-    ]
-
-    for q in queries:
-        rss_xml = fetch_text(
-            f"https://www.bing.com/news/search?q={requests.utils.quote(q)}&format=rss",
-            timeout=15,
-        )
-        if not rss_xml:
+    rsoup = BeautifulSoup(rss_xml, "xml")
+    for it in rsoup.find_all("item")[:40]:
+        raw_link = clean_ws(it.link.text if it.link else "")
+        qs = parse_qs(urlparse(raw_link).query)
+        real_url = qs.get("url", [raw_link])[0]
+        if not re.search(url_regex, real_url):
             continue
-        rsoup = BeautifulSoup(rss_xml, "xml")
-        for it in rsoup.find_all("item")[:25]:
-            raw_link = clean_ws(it.link.text if it.link else "")
-            qs = parse_qs(urlparse(raw_link).query)
-            real_url = qs.get("url", [raw_link])[0]
-            if not re.search(r"soccer\.ru/(blogs/record|articles)/\d+", real_url):
-                continue
-            real_url = real_url.split("#")[0].split("?")[0]
-            if real_url in seen_links or real_url in existing_urls:
-                continue
+        real_url = real_url.split("#")[0].split("?")[0]
+        if real_url in seen_links or real_url in existing_urls:
+            continue
 
-            raw_title = clean_ws(it.title.text if it.title else "")
-            title = re.sub(r"\s*[-–—|]\s*Soccer\.ru.*$", "", raw_title, flags=re.IGNORECASE).strip()
-            desc = clean_ws(BeautifulSoup(it.description.text if it.description else "", "lxml").get_text(" ", strip=True))
+        raw_title = clean_ws(it.title.text if it.title else "")
+        title = re.sub(r"\s*[-–—|]\s*(Soccer\.ru|Спорт-Экспресс).*$", "", raw_title, flags=re.IGNORECASE).strip()
+        desc = clean_ws(BeautifulSoup(it.description.text if it.description else "", "lxml").get_text(" ", strip=True))
 
-            if len(title) < 16 or not has_cyrillic(title):
-                continue
-            if RPL_EXCLUDE_RE.search(title + " " + desc) or SPAM_OR_SHORT_NEWS_RE.search(title):
-                continue
+        if len(title) < 16 or not has_cyrillic(title):
+            continue
+        if RPL_EXCLUDE_RE.search(title + " " + desc) or SPAM_OR_SHORT_NEWS_RE.search(title):
+            continue
 
-            seen_links.add(real_url)
-            ts, iso = parse_rss_date(it.pubDate.text if it.pubDate else "")
-            topic, topic_label = detect_topic(title, desc, "blog" if "/blogs/" in real_url else "review")
+        seen_links.add(real_url)
+        ts, iso = parse_rss_date(it.pubDate.text if it.pubDate else "")
+        topic, topic_label = detect_topic(title, desc, default_kind)
 
-            blocks = []
-            if desc and len(desc) > 25:
-                blocks.append({"t": "p", "v": desc})
-            blocks.append({
-                "t": "q",
-                "v": "Полный текст материала доступен на странице оригинала Soccer.ru (кнопка «Открыть оригинал» ниже).",
-            })
+        blocks = []
+        if desc and len(desc) > 25:
+            blocks.append({"t": "p", "v": desc})
+        blocks.append({
+            "t": "q",
+            "v": f"Полный текст материала доступен на странице оригинала {source_name} (кнопка «Открыть оригинал» ниже).",
+        })
 
-            results.append({
-                "id": make_id("soccer", real_url),
-                "sourceId": "soccer_blogs",
-                "source": "Soccer.ru Блоги",
-                "title": title,
-                "desc": desc[:240],
-                "image": "",
-                "link": real_url,
-                "pubDate": iso,
-                "ts": ts,
-                "league": detect_league(title + " " + desc),
-                "topic": topic,
-                "topicLabel": topic_label,
-                "blocks": blocks,
-            })
-            if len(results) >= 18:
-                break
+        results.append({
+            "id": make_id(prefix, real_url),
+            "sourceId": source_id,
+            "source": source_name,
+            "title": title,
+            "desc": desc[:240],
+            "image": "",
+            "link": real_url,
+            "pubDate": iso,
+            "ts": ts,
+            "league": detect_league(title + " " + desc),
+            "topic": topic,
+            "topicLabel": topic_label,
+            "blocks": blocks,
+        })
+        if len(results) >= limit:
+            break
 
-    print(f"[INFO] soccer.ru blogs collected: {len(results)}")
     return results
 
 
-# ================= 2. CHAMPIONAT ARTICLES =================
+# ================= 1. SOCCER.RU BLOGS & ARTICLES =================
+def scrape_soccer_blogs(existing_urls):
+    print("[INFO] Scraping soccer.ru blogs & articles via index ...")
+    res = []
+    res.extend(
+        fetch_bing_index_items(
+            "site:soccer.ru/blogs/record",
+            r"soccer\.ru/blogs/record/\d+",
+            "soccer",
+            "soccer_blogs",
+            "Soccer.ru Блоги",
+            "blog",
+            existing_urls,
+            limit=20,
+        )
+    )
+    used = existing_urls | {x["link"] for x in res}
+    res.extend(
+        fetch_bing_index_items(
+            "site:soccer.ru/articles",
+            r"soccer\.ru/articles/\d+",
+            "soccer",
+            "soccer_blogs",
+            "Soccer.ru Блоги",
+            "review",
+            used,
+            limit=15,
+        )
+    )
+    print(f"[INFO] soccer.ru items collected: {len(res)}")
+    return res
+
+
+# ================= 2. SPORT-EXPRESS REVIEWS & ARTICLES =================
+def scrape_se_articles(existing_urls):
+    print("[INFO] Scraping sport-express.ru reviews via index ...")
+    res = fetch_bing_index_items(
+        "site:sport-express.ru/football/reviews",
+        r"sport-express\.ru/football/.+/reviews/",
+        "se",
+        "se_reviews",
+        "Спорт-Экспресс",
+        "review",
+        existing_urls,
+        limit=20,
+    )
+    print(f"[INFO] sport-express.ru items collected: {len(res)}")
+    return res
+
+
+# ================= 3. CHAMPIONAT ARTICLES =================
 def scrape_championat_articles(existing_urls):
     print("[INFO] Scraping championat.com articles ...")
     xml = fetch_text("https://www.championat.com/rss/article/football/")
@@ -298,7 +340,7 @@ def scrape_championat_articles(existing_urls):
     soup = BeautifulSoup(xml, "xml")
     results = []
 
-    for it in soup.find_all("item")[:35]:
+    for it in soup.find_all("item")[:50]:
         link = clean_ws(it.link.text if it.link else "")
         if "/football/article-" not in link:
             continue
@@ -315,7 +357,7 @@ def scrape_championat_articles(existing_urls):
 
         html = fetch_text(link, timeout=16)
         _, cover, blocks = parse_article_html(html)
-        if len(blocks) < 3:
+        if len(blocks) < 2:
             continue
         topic, topic_label = detect_topic(title, desc, "review")
         results.append({
@@ -333,73 +375,84 @@ def scrape_championat_articles(existing_urls):
             "topicLabel": topic_label,
             "blocks": blocks,
         })
-        if len(results) >= 15:
+        if len(results) >= 25:
             break
-        time.sleep(0.35)
+        time.sleep(0.3)
 
     print(f"[INFO] championat.com articles collected: {len(results)}")
     return results
 
 
-# ================= 3. SPORTS.RU TRIBUNA BLOGS =================
+# ================= 4. SPORTS.RU TRIBUNA BLOGS (ПО ВСЕМ ТОП-ЛИГАМ) =================
 def scrape_sports_blogs(existing_urls):
-    print("[INFO] Scraping sports.ru football blogs ...")
-    html = fetch_text("https://www.sports.ru/football/blogs/")
-    if not html:
-        return []
-    soup = BeautifulSoup(html, "lxml")
+    print("[INFO] Scraping sports.ru European blogs ...")
+    blog_urls = [
+        "https://www.sports.ru/football/blogs/",
+        "https://www.sports.ru/ucl/blogs/",
+        "https://www.sports.ru/epl/blogs/",
+        "https://www.sports.ru/la-liga/blogs/",
+        "https://www.sports.ru/seria-a/blogs/",
+        "https://www.sports.ru/bundesliga/blogs/",
+    ]
     results = []
     seen_links = set()
 
-    for a in soup.find_all("a", href=True):
-        href = a["href"]
-        if "/blogs/" not in href or not href.endswith(".html"):
+    for page_url in blog_urls:
+        html = fetch_text(page_url, timeout=15)
+        if not html:
             continue
-        full_url = urljoin("https://www.sports.ru", href.split("#")[0].split("?")[0])
-        if full_url in seen_links:
-            continue
-        title = extract_title_from_anchor(a)
-        if len(title) < 22 or not has_cyrillic(title):
-            continue
-        if RPL_EXCLUDE_RE.search(title) or SPAM_OR_SHORT_NEWS_RE.search(title):
-            continue
-        seen_links.add(full_url)
-        if full_url in existing_urls:
-            continue
+        soup = BeautifulSoup(html, "lxml")
 
-        art_html = fetch_text(full_url, timeout=16)
-        _, cover, blocks = parse_article_html(art_html)
-        if len(blocks) < 3:
-            continue
-        desc = next((b["v"] for b in blocks if b["t"] == "p"), "")[:240]
-        if RPL_EXCLUDE_RE.search(desc):
-            continue
+        for a in soup.find_all("a", href=True):
+            href = a["href"]
+            if "/blogs/" not in href or not href.endswith(".html"):
+                continue
+            full_url = urljoin("https://www.sports.ru", href.split("#")[0].split("?")[0])
+            if full_url in seen_links or full_url in existing_urls:
+                continue
+            title = extract_title_from_anchor(a)
+            if len(title) < 20 or not has_cyrillic(title):
+                continue
+            if RPL_EXCLUDE_RE.search(title) or SPAM_OR_SHORT_NEWS_RE.search(title):
+                continue
+            seen_links.add(full_url)
 
-        topic, topic_label = detect_topic(title, desc, "blog")
-        results.append({
-            "id": make_id("sports", full_url),
-            "sourceId": "sports_blogs",
-            "source": "Sports.ru Трибуна",
-            "title": title,
-            "desc": desc,
-            "image": cover,
-            "link": full_url,
-            "pubDate": datetime.now(timezone.utc).isoformat(),
-            "ts": int(time.time() * 1000),
-            "league": detect_league(title + " " + desc),
-            "topic": topic,
-            "topicLabel": topic_label,
-            "blocks": blocks,
-        })
-        if len(results) >= 12:
+            art_html = fetch_text(full_url, timeout=16)
+            _, cover, blocks = parse_article_html(art_html)
+            if len(blocks) < 2:
+                continue
+            desc = next((b["v"] for b in blocks if b["t"] == "p"), "")[:240]
+            if RPL_EXCLUDE_RE.search(desc):
+                continue
+
+            topic, topic_label = detect_topic(title, desc, "blog")
+            results.append({
+                "id": make_id("sports", full_url),
+                "sourceId": "sports_blogs",
+                "source": "Sports.ru Трибуна",
+                "title": title,
+                "desc": desc,
+                "image": cover,
+                "link": full_url,
+                "pubDate": datetime.now(timezone.utc).isoformat(),
+                "ts": int(time.time() * 1000),
+                "league": detect_league(title + " " + desc),
+                "topic": topic,
+                "topicLabel": topic_label,
+                "blocks": blocks,
+            })
+            if len(results) >= 30:
+                break
+            time.sleep(0.3)
+
+        if len(results) >= 30:
             break
-        time.sleep(0.4)
 
     print(f"[INFO] sports.ru blogs collected: {len(results)}")
     return results
 
 
-# ================= 4. FRESH EUROPEAN NEWS =================
+# ================= 5. FRESH EUROPEAN NEWS =================
 def scrape_news():
     print("[INFO] Fetching fresh European news ...")
     feeds = [
@@ -414,7 +467,7 @@ def scrape_news():
         if not xml:
             continue
         soup = BeautifulSoup(xml, "xml")
-        for it in soup.find_all("item")[:45]:
+        for it in soup.find_all("item")[:50]:
             title = clean_ws(it.title.text if it.title else "")
             link = clean_ws(it.link.text if it.link else "")
             desc = clean_ws(BeautifulSoup(it.description.text if it.description else "", "lxml").get_text(" ", strip=True))
@@ -466,12 +519,12 @@ def scrape_news():
                 "ts": now_ms,
                 "league": detect_league(title),
             })
-            if len(items) >= 95:
+            if len(items) >= 100:
                 break
 
     items.sort(key=lambda x: x["ts"], reverse=True)
     print(f"[INFO] Fresh European news collected: {len(items)}")
-    return items[:90]
+    return items[:100]
 
 
 def main():
@@ -495,6 +548,7 @@ def main():
 
     new_articles = []
     new_articles.extend(scrape_soccer_blogs(existing_urls))
+    new_articles.extend(scrape_se_articles(existing_urls))
     new_articles.extend(scrape_championat_articles(existing_urls))
     new_articles.extend(scrape_sports_blogs(existing_urls))
 
@@ -506,7 +560,7 @@ def main():
         if key and key not in by_key:
             by_key[key] = a
 
-    merged_articles = sorted(by_key.values(), key=lambda x: x.get("ts", 0), reverse=True)[:250]
+    merged_articles = sorted(by_key.values(), key=lambda x: x.get("ts", 0), reverse=True)[:300]
 
     with open(ARTICLES_PATH, "w", encoding="utf-8") as f:
         json.dump(
