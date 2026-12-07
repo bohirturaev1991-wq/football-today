@@ -502,7 +502,7 @@
         <div class="sec-bar"><span>Обновление</span></div>
         <div class="list-block">
           <label class="set-row">
-            <span>Автообновление (матчи 2м, лента 15м)</span>
+            <span>Автообновление (матчи 1м, лента 15м)</span>
             <input type="checkbox" class="switch" id="autoRefreshToggle" />
           </label>
         </div>
@@ -825,7 +825,7 @@
       const active = LEAGUES.filter(l => prefs.leagues.includes(l.id));
       const reqs = active.map(async (lg) => {
         try {
-          const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg.id}/scoreboard?dates=${dateParam}&_=${Date.now()}`);
+          const r = await fetch(`https://site.api.espn.com/apis/site/v2/sports/soccer/${lg.id}/scoreboard?dates=${dateParam}&_=${Date.now()}`, { cache: 'no-store' });
           if (!r.ok) return [];
           const data = await r.json();
           return (data.events || []).map(ev => {
@@ -979,7 +979,7 @@
       if (standingsCache[leagueId]) { renderStandingsData(standingsCache[leagueId], leagueId); return; }
       container.innerHTML = `<div class="empty">Загрузка таблицы...</div>`;
       try {
-        const res = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${leagueId}/standings?_=${Date.now()}`);
+        const res = await fetch(`https://site.api.espn.com/apis/v2/sports/soccer/${leagueId}/standings?_=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) throw new Error();
         const data = await res.json();
         standingsCache[leagueId] = data;
@@ -1307,9 +1307,23 @@
       if (timers.matches) clearInterval(timers.matches);
       if (timers.feeds) clearInterval(timers.feeds);
       if (!prefs.autoRefresh) return;
-      timers.matches = setInterval(() => { if (!document.hidden) fetchMatches(state.matchOffset); }, 2 * 60 * 1000);
-      timers.feeds = setInterval(() => { if (!document.hidden) { loadNewsJson(); loadArticlesJson(); } }, 15 * 60 * 1000);
+      timers.matches = setInterval(() => {
+        if (document.visibilityState === 'visible') fetchMatches(state.matchOffset);
+      }, 60 * 1000);
+      timers.feeds = setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          loadNewsJson();
+          loadArticlesJson();
+        }
+      }, 15 * 60 * 1000);
     }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && prefs.autoRefresh) {
+        fetchMatches(state.matchOffset);
+        setupAutoRefresh();
+      }
+    });
 
     // ================= EVENTS & MODAL =================
     document.getElementById('newsSearch').addEventListener('input', e => { state.newsQuery = e.target.value; renderNews(); });
