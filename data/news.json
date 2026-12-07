@@ -1,7 +1,84 @@
 {
-  "updated_at": "2026-12-07T09:29:48.700559+00:00",
-  "count": 35,
+  "updated_at": "2026-12-07T10:22:10.123838+00:00",
+  "count": 38,
   "items": [
+    {
+      "id": "champ-003ac5abb053",
+      "sourceId": "champ",
+      "source": "Чемпионат",
+      "title": "Зиньковский рассказал, почему не ушёл из «Спартака» летом",
+      "desc": "Полузащитник «Спартака» Антон Зиньковский рассказал, почему не ушёл из московского клуба летом.",
+      "link": "https://www.championat.com/football/news-6730000-zinkovskij-rasskazal-pochemu-ne-ushyol-iz-spartaka-letom.html",
+      "pubDate": "2026-12-07T13:15:05+03:00",
+      "ts": 1796638505000,
+      "league": "Европа"
+    },
+    {
+      "id": "champ-936ad84ba0d7",
+      "sourceId": "champ",
+      "source": "Чемпионат",
+      "title": "Моуринью высказался об игре Винисиуса и Мбаппе в матче «Реала» с «Атлетиком»",
+      "desc": "Главный тренер «Реала» Жозе Моуринью после матча 15-го тура Ла Лиги с «Атлетиком» из Бильбао (1:1) рассказал о тактических решениях в игре.",
+      "link": "https://www.championat.com/football/news-6729844-mourinyu-vyskazalsya-ob-igre-vinisiusa-i-mbappe-v-matche-reala-s-atletikom.html",
+      "pubDate": "2026-12-07T13:03:04+03:00",
+      "ts": 1796637784000,
+      "league": "Ла Лига"
+    },
+    {
+      "id": "champ-30903255f19b",
+      "sourceId": "champ",
+      "source": "Чемпионат",
+      "title": "Валерий Непомнящий: Шварц — важный фактор, «Динамо» может выиграть золотые медали",
+      "desc": "Российский специалист Валерий Непомнящий высказался о шансах московского «Динамо» на чемпионство и отдельно выделил роль главного тренера Сандро Шварца.",
+      "link": "https://www.championat.com/football/news-6729964-valerij-nepomnyaschij-shvarc-vazhnyj-faktor-dinamo-mozhet-vyigrat-zolotye-medali.html",
+      "pubDate": "2026-12-07T12:50:04+03:00",
+      "ts": 1796637004000,
+      "league": "Европа"
+    },
+    {
+      "id": "se-9e566c1c936f",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "«Динамо» определилось с трансферными целями",
+      "desc": "По данным «СЭ», «Динамо» сейчас в первую очередь ищет футболистов на три позиции — центрального полузащитника, правого и левого защитников.",
+      "link": "https://www.sport-express.ru/football/rfpl/news/dinamo-opredelilos-s-transfernymi-celyami-2483447/",
+      "pubDate": "2026-12-07T12:50:01+03:00",
+      "ts": 1796637001000,
+      "league": "Европа"
+    },
+    {
+      "id": "se-54a1832df5cd",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "Le Parisien: во Франции задержали шестерых человек по делу о подготовке похищения Мбаппе",
+      "desc": "Во Франции задержали шестерых молодых людей, связанных с преступной группой, которая предположительно планировала похищение нападающего «Реала» Килиана Мбаппе.",
+      "link": "https://www.sport-express.ru/football/spain/news/le-parisen-vo-francii-zaderzhali-shesteryh-chelovek-po-delu-o-podgotovke-pohischeniya-mbappe-2483443/",
+      "pubDate": "2026-12-07T12:38:00+03:00",
+      "ts": 1796636280000,
+      "league": "Европа"
+    },
+    {
+      "id": "se-398e9c5d1541",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "«Нижний Новгород» продлил контракт с Грулевым на 3 года",
+      "desc": "«Нижний Новгород» объявил о продлении контракта с нападающим Вячеславом Грулевым.",
+      "link": "https://www.sport-express.ru/football/rus_d1/news/nizhniy-novgorod-prodlil-kontrakt-s-grulevym-na-3-goda-2483441/",
+      "pubDate": "2026-12-07T12:36:00+03:00",
+      "ts": 1796636160000,
+      "league": "Европа"
+    },
+    {
+      "id": "se-04023e6961a7",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "Источник: саудовские инвесторы рассматривают возможность приобретения «Манчестер Юнайтед»",
+      "desc": "Группа компаний и частных предпринимателей из Саудовской Аравии изучает возможность приобретения «Манчестер Юнайтед», сообщает журналист The United Stand Майк Киган.",
+      "link": "https://www.sport-express.ru/football/england/news/istochnik-saudovskie-investory-rassmatrivayut-vozmozhnost-priobreteniya-manchester-yunayted-2483444/",
+      "pubDate": "2026-12-07T12:30:01+03:00",
+      "ts": 1796635801000,
+      "league": "АПЛ"
+    },
     {
       "id": "se-de19a17c7256",
       "sourceId": "se",
@@ -135,28 +212,6 @@
       "league": "Европа"
     },
     {
-      "id": "champ-7d3f3bcdda4d",
-      "sourceId": "champ",
-      "source": "Чемпионат",
-      "title": "Расписание прямых трансляций Okko на «Чемпионате» на 7-13 декабря",
-      "desc": "В рамках совместного проекта «Чемпионата» и Okko всем пользователям доступны прямые трансляции спортивных событий.",
-      "link": "https://www.championat.com/football/news-6728822-raspisanie-pryamyh-translyacij-okko-na-chempionate-na-7-13-dekabrya.html",
-      "pubDate": "2026-12-07T09:00:05+03:00",
-      "ts": 1796623205000,
-      "league": "Европа"
-    },
-    {
-      "id": "champ-651bfb17a8f9",
-      "sourceId": "champ",
-      "source": "Чемпионат",
-      "title": "11 голов в матче «Атлетико», Малкин и Кросби набрали четыре очка в НХЛ. Главное к утру",
-      "desc": "«Атлетико» проиграл «Бетису» в матче 15-го тура Ла Лиги с 11 забитыми мячами, звёздные ветераны Сидни Кросби и Евгений Малкин набрали четыре очка, чем помогли «Питтсбург Пингвинз» обыграть «Сан-Хосе Шаркс» во встрече НХЛ, «Тоттенхэм Хотспур» и «Арсенал» сыграл",
-      "link": "https://www.championat.com/football/news-6729694-7-dekabrya-glavnye-novosti-sporta-rezultaty-futbola-nhl-i-nba-shahmaty-volejbol.html",
-      "pubDate": "2026-12-07T08:30:05+03:00",
-      "ts": 1796621405000,
-      "league": "АПЛ"
-    },
-    {
       "id": "se-8f9352a8cbb1",
       "sourceId": "se",
       "source": "Спорт-Экспресс",
@@ -166,17 +221,6 @@
       "pubDate": "2026-12-07T08:23:00+03:00",
       "ts": 1796620980000,
       "league": "Ла Лига"
-    },
-    {
-      "id": "champ-66f0ff2c25a9",
-      "sourceId": "champ",
-      "source": "Чемпионат",
-      "title": "Виктор Осимхен не сыграет за «Галатасарай» в этом году. Появилась новая дата возвращения",
-      "desc": "Нападающий «Галатасарая» Виктор Осимхен отправится во Францию для продолжения восстановительных процедур.",
-      "link": "https://www.championat.com/football/news-6729666-viktor-osimhen-ne-sygraet-za-galatasaraj-v-etom-godu-poyavilas-novaya-data-vozvrascheniya.html",
-      "pubDate": "2026-12-07T08:20:06+03:00",
-      "ts": 1796620806000,
-      "league": "Европа"
     },
     {
       "id": "se-5a030f406f9a",
@@ -344,6 +388,17 @@
       "league": "Серия А"
     },
     {
+      "id": "se-3423c324d7c6",
+      "sourceId": "se",
+      "source": "Спорт-Экспресс",
+      "title": "«Шальке» установил антирекорд Бундеслиги, не забив в шести домашних матчах со старта сезона",
+      "desc": "«Шальке» проиграл дортмундской «Боруссии» (0:1) в домашнем матче 12-го тура чемпионата Германии 6 декабря.",
+      "link": "https://www.sport-express.ru/football/germany/news/shalke-ustanovil-antirekord-bundesligi-komanda-ne-zabila-v-shesti-domashnih-matchah-so-starta-sezona-2026-27-2483471/",
+      "pubDate": "2026-12-07T00:26:00+03:00",
+      "ts": 1796592360000,
+      "league": "Бундеслига"
+    },
+    {
       "id": "se-04c18b735b08",
       "sourceId": "se",
       "source": "Спорт-Экспресс",
@@ -363,28 +418,6 @@
       "link": "https://www.sport-express.ru/football/spain/news/elche-uvolil-glavnogo-trenera-anselmi-2483327/",
       "pubDate": "2026-12-07T00:10:00+03:00",
       "ts": 1796591400000,
-      "league": "Европа"
-    },
-    {
-      "id": "se-371a947b8656",
-      "sourceId": "se",
-      "source": "Спорт-Экспресс",
-      "title": "Источник: «Реал» может отправить в отставку Моуринью",
-      "desc": "Президент «Реала» Флорентино Перес снова рассматривает возможность отставки главного тренера Жозе Моуринью, сообщает инсайдер Пепе Альварес.",
-      "link": "https://www.sport-express.ru/football/spain/news/istochnik-real-mozhet-otpravit-v-otstavku-mourinyu-2483321/",
-      "pubDate": "2026-12-06T23:39:00+03:00",
-      "ts": 1796589540000,
-      "league": "Европа"
-    },
-    {
-      "id": "se-8418c00beff9",
-      "sourceId": "se",
-      "source": "Спорт-Экспресс",
-      "title": "Футболист «Краснодара» Кривцов: «GTA 6 не заценил, не играл»",
-      "desc": "Полузащитник «Краснодара» Никита Кривцов рассказал, что не планирует играть в GTA 6.",
-      "link": "https://www.sport-express.ru/football/rfpl/news/futbolist-krasnodara-krivcov-gta-6-ne-zacenil-ne-igral-2483311/",
-      "pubDate": "2026-12-06T23:09:00+03:00",
-      "ts": 1796587740000,
       "league": "Европа"
     }
   ]
