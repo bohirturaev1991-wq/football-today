@@ -53,14 +53,14 @@ SPAM_OR_SHORT_NEWS_RE = re.compile(
 )
 
 LEAGUE_KEYWORDS = [
-    ("ЛЧ", ["лига чемпионов", "лч", "уефа"]),
+    ("ЛЧ", ["лига чемпионов", "лиги чемпионов", "лиге чемпионов", "лч ", "уефа"]),
     ("АПЛ", ["апл", "премьер-лиг", "арсенал", "ливерпуль", "манчестер", "челси", "тоттенхэм", "ньюкасл", "астон вилл"]),
     ("Ла Лига", ["ла лиг", "реал мадрид", "барселон", "атлетико", "бильбао", "вильярреал", "севиль"]),
-    ("Серия А", ["серия а", "интер", "милан", "ювентус", "наполи", "аталанта", "рома", "лацио"]),
+    ("Серия А", ["серия а", "серии а", "«интер", "«милан", "ювентус", "наполи", "аталанта", "«рома", "лацио"]),
     ("Бундеслига", ["бундеслиг", "бавария", "байер", "боруссия", "лейпциг", "штутгарт"]),
-    ("Лига 1", ["лига 1", "псж", "монако", "марсель", "лион", "лилль"]),
-    ("ЛЕ", ["лига европы"]),
-    ("ЛК", ["лига конференций"]),
+    ("Лига 1", ["лига 1", "лиги 1", "псж", "монако", "марсель", "лион", "лилль"]),
+    ("ЛЕ", ["лига европы", "лиги европы", "лиге европы"]),
+    ("ЛК", ["лига конференций", "лиги конференций", "лиге конференций"]),
 ]
 
 SESSION = requests.Session()
@@ -90,10 +90,13 @@ def clean_ws(text):
 
 
 def detect_league(text):
-    low = (text or "").lower()
+    # ключ должен начинаться с начала слова; «интер», «милан», «рома» — только в кавычках,
+    # иначе «интервью», «Миланович», «роман» превращались в Серию А
+    low = (text or "").lower().replace("ё", "е")
     for short, kws in LEAGUE_KEYWORDS:
-        if any(k in low for k in kws):
-            return short
+        for k in kws:
+            if re.search(r"(?<![а-яa-z])" + re.escape(k), low):
+                return short
     return "Европа"
 
 
@@ -204,6 +207,8 @@ def parse_article_html(html):
         if noise_re.search(txt):
             continue
         if txt in seen:
+            continue
+        if len(txt) < 70 and re.match(r"(Таблица|Статистика|Календарь|Расписание|Фото:|Видео:)", txt):
             continue
         seen.add(txt)
         tag = node.name.lower()
@@ -490,8 +495,12 @@ def scrape_sports_blogs(known, limit=60):
 
 
 # ================= 5. НОВОСТИ =================
-def scrape_news(prev_ts):
-    """prev_ts: id -> ts из прошлого news.json, чтобы новость без даты не «молодела» при каждом сборе."""
+SPORTS_NEWS_MAX = 160    # сколько новостей Sports.ru держать в ленте
+SPORTS_NEWS_FETCH = 70   # сколько новых страниц качать за один запуск
+
+
+def scrape_news(prev):
+    """prev: id -> новость из прошлого news.json (текст и дата не скачиваются повторно)."""
     print("[INFO] news ...")
     feeds = [
         ("champ", "Чемпионат", "https://www.championat.com/rss/news/football/"),
@@ -519,25 +528,57 @@ def scrape_news(prev_ts):
                 continue
             add(sid, sname, title, link, desc, ts, iso)
 
-    sports_html = fetch_text("https://www.sports.ru/football/news/", timeout=15)
-    sports_count = 0
-    if sports_html:
-        for a in BeautifulSoup(sports_html, "lxml").find_all("a", href=True):
-            href = a["href"]
-            if "/football/" not in href or not href.endswith(".html") or "/blogs/" in href:
+    # Sports.ru: полный текст новости (сайт открыт). Тексты прошлых сборов берём из news.json.
+    pages = ["football", "ucl", "epl", "la-liga", "seria-a", "bundesliga", "ligue-1"]
+    cand, cand_seen = [], set()
+    for sec in pages:
+        html = fetch_text(f"https://www.sports.ru/{sec}/news/", timeout=15)
+        if not html:
+            continue
+        for a in BeautifulSoup(html, "lxml").find_all("a", href=True):
+            href = a["href"].split("#")[0].split("?")[0]
+            if not re.search(r"/football/\d+-[^/]+\.html$", href):
                 continue
+            full_url = urljoin("https://www.sports.ru", href)
             title = clean_ws(a.get_text(" ", strip=True))
-            if len(title) < 24 or sports_count >= 60:
+            if full_url in cand_seen or len(title) < 24 or not has_cyrillic(title):
                 continue
-            sports_count += 1
-            full_url = urljoin("https://www.sports.ru", href.split("#")[0].split("?")[0])
-            nid = make_id("sports", full_url)
-            ts = prev_ts.get(nid, now_ms)
-            add("sports", "Sports.ru", title, full_url, "", ts, datetime.fromtimestamp(ts / 1000, timezone.utc).isoformat())
+            if RPL_EXCLUDE_RE.search(title) or SPAM_OR_SHORT_NEWS_RE.search(title):
+                continue
+            cand_seen.add(full_url)
+            cand.append((full_url, title))
+
+    fetched = 0
+    for full_url, title in cand[:SPORTS_NEWS_MAX]:
+        nid = make_id("sports", full_url)
+        old = prev.get(nid)
+        if old and old.get("blocks"):
+            blocks, ts, iso, img = old["blocks"], old["ts"], old["pubDate"], old.get("image", "")
+        else:
+            if fetched >= SPORTS_NEWS_FETCH:
+                continue
+            html = fetch_text(full_url, timeout=15)
+            fetched += 1
+            time.sleep(0.2)
+            _, img, blocks = parse_article_html(html)
+            if not blocks:
+                continue
+            pub = extract_pub_time(html)
+            ts, iso = pub if pub else (now_ms, datetime.now(timezone.utc).isoformat())
+        desc = next((b["v"] for b in blocks if b["t"] == "p"), "")
+        if RPL_EXCLUDE_RE.search(desc[:300]):
+            continue
+        before = len(items)
+        add("sports", "Sports.ru", title, full_url, desc, ts, iso)
+        if len(items) > before:
+            items[-1]["blocks"] = blocks
+            items[-1]["image"] = img
+            items[-1]["full"] = True
+    print(f"[INFO] sports.ru news pages fetched: {fetched}")
 
     items.sort(key=lambda x: x["ts"], reverse=True)
     print(f"[INFO] news: {len(items)}")
-    return items[:200]
+    return items[:260]
 
 
 # ================= АРХИВ =================
@@ -636,6 +677,10 @@ def main():
         store_article(months, a)
         added += 1
 
+    for mo in months.values():
+        for it in mo.values():
+            it["league"] = detect_league((it.get("title") or "") + " " + (it.get("desc") or ""))
+
     now_iso = datetime.now(timezone.utc).isoformat()
     month_list = []
     for m in sorted(months, reverse=True):
@@ -654,8 +699,7 @@ def main():
     })
 
     prev = read_json(NEWS_PATH, {})
-    prev_ts = {n["id"]: n.get("ts") for n in prev.get("items", []) if n.get("id") and n.get("ts")}
-    news_items = scrape_news(prev_ts)
+    news_items = scrape_news({n["id"]: n for n in prev.get("items", []) if n.get("id")})
     if news_items or not os.path.exists(NEWS_PATH):
         write_json(NEWS_PATH, {"updated_at": now_iso, "count": len(news_items), "items": news_items})
 

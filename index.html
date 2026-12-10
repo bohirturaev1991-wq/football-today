@@ -436,6 +436,10 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="search" class="search-input" id="newsSearch" placeholder="Поиск по новостям Европы..." />
         </div>
+        <div class="tabs-strip" id="newsModeTabs" style="margin-top:8px;margin-bottom:0;">
+          <button class="pill active" data-mode="full">Подробные</button>
+          <button class="pill" data-mode="all">Все новости</button>
+        </div>
       </div>
       <div class="list-block" id="newsList"></div>
     </section>
@@ -674,6 +678,7 @@
       pane: initialPane,
       homeLeague: 'all',
       newsQuery: '',
+      newsMode: localStorage.getItem('ft_news_mode') || 'full',
       articleDays: 0,
       archiveMonths: [],
       loadedMonths: {},
@@ -1075,6 +1080,7 @@
       const selectedLgShort = state.homeLeague === 'all' ? 'all' : (LEAGUES.find(l => l.id === state.homeLeague)?.short || 'all');
 
       const list = state.news.filter(n =>
+        (state.newsMode === 'all' || n.full) &&
         (selectedLgShort === 'all' || n.league === selectedLgShort) &&
         (!q || n.title.toLowerCase().includes(q) || (n.desc || '').toLowerCase().includes(q))
       );
@@ -1387,6 +1393,15 @@
 
     // ================= EVENTS & MODAL =================
     document.getElementById('newsSearch').addEventListener('input', e => { state.newsQuery = e.target.value; renderNews(); });
+    document.querySelectorAll('#newsModeTabs .pill').forEach(b => {
+      b.classList.toggle('active', b.dataset.mode === state.newsMode);
+      b.onclick = () => {
+        state.newsMode = b.dataset.mode;
+        localStorage.setItem('ft_news_mode', state.newsMode);
+        document.querySelectorAll('#newsModeTabs .pill').forEach(x => x.classList.toggle('active', x === b));
+        renderNews();
+      };
+    });
     document.getElementById('articlesSearch').addEventListener('input', e => { state.articleQuery = e.target.value; state.articlesLimit = 40; renderArticles(); });
 
     document.querySelectorAll('#articlePeriodTabs .pill').forEach(b => b.onclick = () => {
