@@ -448,9 +448,10 @@
           <input type="search" class="search-input" id="articlesSearch" placeholder="Поиск по статьям, блогам, обзорам..." />
         </div>
         <div class="tabs-strip" id="articlePeriodTabs" style="margin-bottom:6px;">
-          <button class="pill active" data-days="14">За 2 недели</button>
-          <button class="pill" data-days="7">За неделю</button>
+          <button class="pill active" data-days="0">Все статьи</button>
           <button class="pill" data-days="2">Сегодня и вчера</button>
+          <button class="pill" data-days="7">За неделю</button>
+          <button class="pill" data-days="30">За месяц</button>
         </div>
         <div class="tabs-strip" id="articleTopicTabs" style="margin-bottom:6px;">
           <button class="pill active" data-topic="all">Все статьи</button>
@@ -673,7 +674,10 @@
       pane: initialPane,
       homeLeague: 'all',
       newsQuery: '',
-      articleDays: 14,
+      articleDays: 0,
+      archiveMonths: [],
+      loadedMonths: {},
+      archiveTotal: 0,
       articleTopic: 'all',
       articleSrc: 'all',
       articleQuery: '',
@@ -862,7 +866,12 @@
         if (a.isLive !== b.isLive) return a.isLive ? -1 : 1;
         return new Date(a.date) - new Date(b.date);
       });
+      state.matchesUpdatedAt = new Date();
       renderHomeMatches();
+      if (openMatchId && document.getElementById('modalBg').classList.contains('open')) openMatch(openMatchId, true);
+      const liveCount = state.matches.filter(m => m.isLive).length;
+      const lbl = document.getElementById('syncStatus');
+      if (lbl && liveCount) lbl.textContent = `LIVE: ${liveCount} • счёт ${state.matchesUpdatedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
     }
 
     function pickMatchOfTheDay(matches) {
@@ -937,9 +946,11 @@
       `).join('');
     }
 
-    window.openMatch = function(id) {
+    let openMatchId = null;
+    window.openMatch = function(id, refreshOnly) {
       const m = state.matches.find(x => x.id === id);
       if (!m) return;
+      openMatchId = id;
       const hasScore = m.isLive || m.isDone;
       document.getElementById('modalTopMeta').textContent = m.leagueName;
       const evHtml = m.details.length
@@ -956,7 +967,7 @@
         ${m.venue ? `<div style="font-size:12px;color:var(--text-3);margin-bottom:10px;">Стадион: ${escapeHtml(m.venue)}</div>` : ''}
         ${evHtml}
       `;
-      openModal();
+      if (!refreshOnly) openModal();
     };
 
     // ================= STANDINGS =================
@@ -1098,7 +1109,9 @@
         if (r.ok) {
           const data = await r.json();
           if (Array.isArray(data.items) && data.items.length) {
-            state.articles = data.items;
+            state.archiveMonths = Array.isArray(data.months) ? data.months : [];
+            state.archiveTotal = data.total || data.items.length;
+            mergeArticles(data.items);
             if (data.updated_at) state.collectorUpdatedAt = data.updated_at;
             updateSyncLabel();
             renderArticles();
@@ -1106,8 +1119,43 @@
           }
         }
       } catch {}
+      if (state.articles.length) { renderArticles(); return; }
       document.getElementById('articlesList').innerHTML = `<div class="empty">Архив статей пока пуст. Запустите первый сбор во вкладке <strong>Actions → Update Football Articles & News → Run workflow</strong> на GitHub.</div>`;
       document.getElementById('articlesMeta').textContent = '0';
+    }
+
+    function mergeArticles(items) {
+      const byId = new Map(state.articles.map(a => [a.id, a]));
+      items.forEach(a => byId.set(a.id, { ...(byId.get(a.id) || {}), ...a }));
+      state.articles = Array.from(byId.values()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    }
+
+    // Месяцы архива подгружаются по одному, когда лента докручена до конца
+    async function loadNextArchiveMonth() {
+      const next = state.archiveMonths.find(m => !state.loadedMonths[m.month]);
+      if (!next) return false;
+      state.loadedMonths[next.month] = true;
+      try {
+        const r = await fetch(`./data/archive/${next.month}.json?_=${Date.now()}`, { cache: 'no-store' });
+        if (r.ok) {
+          const data = await r.json();
+          if (Array.isArray(data.items)) mergeArticles(data.items);
+        }
+      } catch { state.loadedMonths[next.month] = false; return false; }
+      return true;
+    }
+
+    async function loadArticleText(item) {
+      if (Array.isArray(item.blocks) && item.blocks.length) return item.blocks;
+      if (!item.hasText || !item.month) return null;
+      try {
+        const r = await fetch(`./data/text/${item.month}/${encodeURIComponent(item.id)}.json`);
+        if (r.ok) {
+          const data = await r.json();
+          if (Array.isArray(data.blocks)) { item.blocks = data.blocks; return data.blocks; }
+        }
+      } catch {}
+      return null;
     }
 
     function renderArticleSourceTabs() {
@@ -1127,7 +1175,7 @@
       const box = document.getElementById('articlesList');
       const moreWrap = document.getElementById('loadMoreWrap');
       const q = state.articleQuery.trim().toLowerCase();
-      const minTs = Date.now() - state.articleDays * 24 * 60 * 60 * 1000;
+      const minTs = state.articleDays ? Date.now() - state.articleDays * 24 * 60 * 60 * 1000 : 0;
 
       const list = state.articles.filter(a =>
         prefs.articleSources.includes(a.sourceId) &&
@@ -1137,15 +1185,17 @@
         (!q || a.title.toLowerCase().includes(q) || (a.desc || '').toLowerCase().includes(q))
       );
 
-      document.getElementById('articlesMeta').textContent = list.length ? `${list.length} статей` : 'Нет статей';
+      const allLoaded = state.archiveMonths.every(m => state.loadedMonths[m.month]);
+      const total = (!allLoaded && state.articleSrc === 'all' && state.articleTopic === 'all' && !q && !state.articleDays && state.archiveTotal > list.length) ? state.archiveTotal : list.length;
+      document.getElementById('articlesMeta').textContent = list.length ? `${total} статей` : 'Нет статей';
       if (!list.length) {
         box.innerHTML = `<div class="empty">Статей по выбранному фильтру пока нет.</div>`;
-        moreWrap.style.display = 'none';
+        moreWrap.style.display = allLoaded ? 'none' : 'block';
         return;
       }
 
       const visible = list.slice(0, state.articlesLimit);
-      moreWrap.style.display = list.length > visible.length ? 'block' : 'none';
+      moreWrap.style.display = (list.length > visible.length || !allLoaded) ? 'block' : 'none';
 
       box.innerHTML = visible.map((a, idx) => {
         const saved = isBm(a.id);
@@ -1169,7 +1219,7 @@
               </div>
               <h3 class="art-title lead">${escapeHtml(a.title)}</h3>
               ${a.desc ? `<p class="art-desc">${escapeHtml(a.desc)}</p>` : ''}
-              <div class="feed-foot"><span>Читать полностью здесь</span>${bmHtml}</div>
+              <div class="feed-foot"><span>${a.full === false ? 'Анонс • полный текст на сайте' : 'Читать полностью здесь'}</span>${bmHtml}</div>
             </article>
           `;
         }
@@ -1190,14 +1240,15 @@
               </div>
               ${a.image ? `<img class="art-thumb" src="${a.image}" alt="" loading="lazy" onerror="this.style.display='none'"/>` : ''}
             </div>
-            <div class="feed-foot"><span>Читать полностью здесь</span>${bmHtml}</div>
+            <div class="feed-foot"><span>${a.full === false ? 'Анонс • полный текст на сайте' : 'Читать полностью здесь'}</span>${bmHtml}</div>
           </article>
         `;
       }).join('');
     }
 
     // ================= INSTANT IN-APP FULL READER =================
-    window.openReader = function(kind, encodedId) {
+    window.openReader = async function(kind, encodedId) {
+      openMatchId = null;
       const id = decodeURIComponent(encodedId);
       const list = kind === 'article' ? state.articles : state.news;
       const item = list.find(x => x.id === id) || prefs.bookmarks.find(b => b.id === id);
@@ -1206,6 +1257,13 @@
       document.getElementById('modalTopMeta').textContent = `${item.source || ''} • ${item.league || 'Европа'}`;
 
       let contentHtml = '';
+      if (kind === 'article' && !(Array.isArray(item.blocks) && item.blocks.length) && item.hasText) {
+        document.getElementById('modalBody').innerHTML = `<h1 class="reader-h1">${escapeHtml(item.title)}</h1><p style="color:var(--text-3)">Загружаем текст...</p>`;
+        openModal();
+        const blocks = await loadArticleText(item);
+        const bm = prefs.bookmarks.find(b => b.id === item.id);
+        if (blocks && bm && !bm.blocks) { bm.blocks = blocks; savePrefs(); }
+      }
       if (Array.isArray(item.blocks) && item.blocks.length) {
         contentHtml = item.blocks.map(b => {
           if (b.t === 'h') return `<h3>${escapeHtml(b.v)}</h3>`;
@@ -1315,12 +1373,14 @@
           loadNewsJson();
           loadArticlesJson();
         }
-      }, 15 * 60 * 1000);
+      }, 5 * 60 * 1000);
     }
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible' && prefs.autoRefresh) {
         fetchMatches(state.matchOffset);
+        loadNewsJson();
+        loadArticlesJson();
         setupAutoRefresh();
       }
     });
@@ -1343,7 +1403,19 @@
       renderArticles();
     });
 
-    document.getElementById('loadMoreBtn').addEventListener('click', () => { state.articlesLimit += 40; renderArticles(); });
+    document.getElementById('loadMoreBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('loadMoreBtn');
+      state.articlesLimit += 40;
+      // если видимая лента кончилась — подтягиваем следующий месяц архива
+      for (let guard = 0; guard < 36; guard++) {
+        renderArticles();
+        if (document.querySelectorAll('#articlesList .art-card').length >= state.articlesLimit) break;
+        btn.textContent = 'Загружаем архив...';
+        if (!(await loadNextArchiveMonth())) break;
+      }
+      btn.textContent = 'Показать ещё статьи';
+      renderArticles();
+    });
 
     document.querySelectorAll('#dateTabs .pill').forEach(b => b.onclick = () => {
       state.matchOffset = Number(b.dataset.offset);
@@ -1362,7 +1434,7 @@
     });
 
     function openModal() { document.getElementById('modalBg').classList.add('open'); document.body.style.overflow = 'hidden'; }
-    function closeModal() { document.getElementById('modalBg').classList.remove('open'); document.body.style.overflow = ''; }
+    function closeModal() { openMatchId = null; document.getElementById('modalBg').classList.remove('open'); document.body.style.overflow = ''; }
     document.getElementById('modalClose').onclick = closeModal;
     document.getElementById('modalBg').onclick = e => { if (e.target.id === 'modalBg') closeModal(); };
 
