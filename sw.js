@@ -1,4 +1,4 @@
-const CACHE_NAME = 'football-today-v12';
+const CACHE_NAME = 'football-today-v13';
 const APP_SHELL = [
   './',
   './index.html',
